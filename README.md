@@ -115,3 +115,7 @@ python proyecto_final_avanzado.py \
 
 Una vez finalizada la ejecución:
 * Abra `resultados/reporte_interactivo.html` en cualquier navegador web para interactuar con la **Matriz Decisional de la SECTUR**, el **Scatter Plot 2D de UMAP**, las tablas de **Distancia Semántica Formal** y las tarjetas de **Tópicos Centroidales**.
+
+### Contacto
+Sergio Ramos Ramirez Darkgrd1an@hotmail.com
+* Estudiante de la Licenciatura en Ingenieria de Datos e Inteligencia Artificial
