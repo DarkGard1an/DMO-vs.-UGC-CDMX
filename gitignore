@@ -1,0 +1,23 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter / Colab
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Output cache / large data dumps if not wanted in git
+# (unified.csv se puede incluir, pero ignoramos temporales o zips)
+*.zip
+*.tar.gz
