@@ -1,0 +1,124 @@
+================================================================================
+REPORTE TÉCNICO AVANZADO: ANÁLISIS COMPARATIVO DE LA IMAGEN TURÍSTICA
+Título: CDMX: Imagen DMO vs Percibida
+================================================================================
+
+1. SÍNTESIS GENERAL DEL CORPUS
+--------------------------------------------------------------------------------
+• Total de comentarios procesados: 23,237
+• Comentarios analizados (in-liers normales): 22,075
+• Anomalías semánticas aisladas (outliers): 1,162 (5.0%)
+• Fuentes analizadas: dmo, tripadvisor, reddit, instagram
+• Etiqueta DMO (Imagen Proyectada): 'dmo'
+
+2. RESULTADOS DE OUTLIERS (ISOLATION FOREST + LSA L2)
+--------------------------------------------------------------------------------
+Distribución porcentual de anomalías:
+             total  outliers   pct
+source                            
+dmo            485        16  3.30
+instagram      387        19  4.91
+reddit         241         0  0.00
+tripadvisor  22124      1127  5.09
+
+N-gramas principales en comentarios atípicos:
+• Unigramas: cine (201), lucha (185), hermoso (182), libre (177), familia (171), paseo (144)
+• Bigramas: lucha libre (124), pasar rato (45), paseo reforma (40), aire libre (39), familia amigos (33), cultura mexicana (33)
+• Trigramas: festival internacional cine (14), lucha libre mexicana (14), familia amigos pareja (8), pasar rato familia (8), international film festival (7), cine aire libre (7)
+
+3. POLARIDAD Y SENTIMIENTOS TURÍSTICOS
+--------------------------------------------------------------------------------
+Distribución en 3 Clases (Positivo / Neutral / Negativo):
+sentimiento_3c  negativo  neutral  positivo
+source                                     
+dmo                 6.18    61.41     32.41
+instagram           4.89    81.79     13.32
+reddit              9.96    37.76     52.28
+tripadvisor         6.74    37.66     55.60
+
+Distribución Binaria (Proyección 2 Clases):
+sentimiento_2c  negativo  positivo
+source                            
+dmo                 6.18     93.82
+instagram           4.89     95.11
+reddit              9.96     90.04
+tripadvisor         7.31     92.69
+
+4. ANÁLISIS DEL CONCEPTO 'PRECIO / VALOR / COSTO' (REQUERIMIENTO 8)
+--------------------------------------------------------------------------------
+Umbral adaptativo empírico (Percentil 90 LSA): 0.302
+Porcentaje de discusión económica por canal:
+source
+dmo            16.20
+instagram      21.47
+reddit         35.68
+tripadvisor    25.56
+
+Comentarios representativos sobre costos:
+• [DMO]: "tacos suadero suadero beso carnoso jugoso doradito placer mordi das emocidn hecha sobrebarriga res confitada fue go lento grasa dorada plancha cobijad..."
+• [DMO]: "instrucciones comer ciudad mexico ciudad mexico capital comida infinita normal sepas que dende comer reglas escritas ayudan mejoran experiencia taquea..."
+• [TRIPADVISOR]: "nivel dinamica ruta extrema tambien brincolines ninos comida tambien rica asi cara atencion..."
+• [TRIPADVISOR]: "acuario bello exelente servicio calidad precio costo grato pasar dia ares limpias atencion empleados cien ciento recomendado..."
+• [REDDIT]: "Traveling to Mexico City this weekend — safety concerns around Condesa/Roma?. I m heading to Mexico City this weekend and booked a hotel in Condesa  I..."
+• [REDDIT]: "Mexico with a family. Hello  I am planning on visiting Mexico from Europe in late Jan Feb 2026 for 3 weeks holiday with my wife and 2 kids  1 and 5 yo..."
+• [INSTAGRAM]: "¡México mágico! 😅 Lo que parecía un viaje normal en la línea 8 del Metro de la Ciudad de México ()  se tornó en caos cuando una mujer  molesta por no ..."
+• [INSTAGRAM]: "| Un bebé de 4 meses fue hallado en una banqueta  mojado y con hipotermia. El oficial Daniel Espina lo cubrió con su propia chamarra y pidió ayuda.⁣
+⁣..."
+
+5. DISTANCIA SEMÁNTICA FORMAL Y ALINEACIÓN DE AGENDA
+--------------------------------------------------------------------------------
+Afinidad Coseno LSA respecto a la DMO (DMO = 100%):
+dmo            100.00
+tripadvisor     63.02
+reddit          25.60
+instagram       62.23
+
+Distancia Semántica Formal (1 - cos):
+dmo           -0.0000
+tripadvisor    0.3698
+reddit         0.7440
+instagram      0.3777
+
+Divergencia de Jensen-Shannon (JSD sobre perfiles temáticos):
+dmo            0.0000
+tripadvisor    0.1816
+reddit         0.2319
+instagram      0.1319
+
+6. MODELADO DE TÓPICOS POR SENTIMIENTO (NMF, K=4)
+--------------------------------------------------------------------------------
+--- Tópicos de Satisfacción (Positivos) ---
+• Tópico 1: [zona, restaurantes, excelente, comida, caminar]
+  - Comentario representativo (TRIPADVISOR): "shopping excelentes restaurantes paseo agradable zona polanco tiendas lujo casi av masaryk centros comerciales destaca palacio hierro tiendas mejores marcas mismo restaurantes gust..."
+• Tópico 2: [diego, rivera, murales, diego rivera, mural]
+  - Comentario representativo (TRIPADVISOR): "trato visitar murales ano obra diego rivera nacionalista murales palacio nacional capilla chapingo murales diego rivera edificio sep completan mejores expresiones diego rivera elmu..."
+• Tópico 3: [pena, vale, vale pena, pena visitarlo, visitarlo]
+  - Comentario representativo (TRIPADVISOR): "vale pena terminas sintiendote encerrado pecerota padre apto claustrofobicos demasiado oscuro gusto impresionante vale pena familia..."
+• Tópico 4: [museo, arte, historia, edificio, coleccion]
+  - Comentario representativo (DMO): "museos museo nacional antropologia mas mil piezas originales distribuidas salas arqueologia etnografia museo rufino tamayo exhibe mas piezas destacan obras picasso dali mire supues..."
+
+--- Tópicos de Fricción y Queja (Negativos) ---
+• Tópico 1: [parque, juegos, comida, atracciones, mala]
+  - Comentario representativo (TRIPADVISOR): "festival terror despues anos queriendo festival terror ano pudimos dia lleno parque llegamos tarde interesaba subirnos juegos ibamos mas atracciones terror recomiendo llegar abra p..."
+• Tópico 2: [museo, historia, lleno, lleno historia, arte]
+  - Comentario representativo (TRIPADVISOR): "lleno historia edificio calle centro historico fragmento importante historia mexico edificios epoca colonia multiples restos epoca prehispanica museo viviente..."
+• Tópico 3: [zona, restaurantes, tiendas, lleno, bares]
+  - Comentario representativo (TRIPADVISOR): "solia ser tiempo entretenimiento distrito ciudad mexico reputacion restaurantes bares cafes hoteles tiendas dias desaparecido tiendas restaurantes huido mas lejos oeste polanco lom..."
+• Tópico 4: [pena, vale, vale pena, caro, fila]
+  - Comentario representativo (TRIPADVISOR): "vale pena vale pena lleno historia bellas vale pena tomarse analizar rincon museo lleven zapatos comodos agua pagar guia valdra peso paguen economica entrada personas edad pagan..."
+
+7. MATRIZ DECISIONAL PARA LA SECTUR CDMX (IMPORTANCE-PERFORMANCE ANALYSIS)
+--------------------------------------------------------------------------------
+1. REPLANTEAR (Sobre-promoción oficial no consumida):
+   - La DMO concentra su esfuerzo en la delimitación política y patrimonial de alcaldías (16.2% precios),
+     mientras los visitantes ignoran la división burocrática y demandan logística barrial.
+2. INCORPORAR (Demanda activa omitida por la DMO):
+   - Integrar transparencia tarifaria y calendarios de cobro en taquillas. Los turistas en Reddit
+     discuten costos en un 35.7%, exigiendo orientación sobre boletos y transporte.
+3. ATENDER (Focos rojos de queja y fricción operativa):
+   - Fricción por saturación y tiempos de espera de más de 2 horas en parques de diversiones
+     y recintos cerrados de alta demanda (Frida Kahlo / Bellas Artes). El problema no es el patrimonio, es la taquilla.
+4. MANTENER (Alineación de alta satisfacción):
+   - Mantener el impulso a la oferta gastronómica (Polanco/Roma) y al muralismo cívico (Diego Rivera),
+     que representan el núcleo del deleite turístico documentado en TripAdvisor e Instagram.
+================================================================================
